@@ -2451,3 +2451,358 @@ input:disabled {
     padding: 6px 8px;
   }
 }
+
+/* =========================================
+   Journal Feature Styling
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+
+.journal-main {
+  max-width: 900px;
+  position: relative;
+}
+
+.journal-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  background: var(--card-bg);
+  padding: 12px 24px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.journal-nav-btn {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.journal-nav-btn:hover:not(:disabled) {
+  background: var(--hover-bg);
+}
+
+.journal-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.journal-date-display {
+  position: relative;
+  text-align: center;
+}
+
+.journal-date-picker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.journal-date-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #a855f7;
+  /* Purple accent */
+}
+
+/* Editor Mode */
+.journal-workspace {
+  position: relative;
+  width: 100%;
+}
+
+.journal-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.journal-editor-container {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.journal-textarea {
+  width: 100%;
+  height: 400px;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+}
+
+.journal-textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.word-count {
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.save-message {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.save-message.success {
+  color: #10b981;
+}
+
+.save-message.error {
+  color: #ff4757;
+}
+
+/* Book / Read Mode */
+.journal-book-view {
+  background: #fdfaf3;
+  /* Coffee/Old Paper base color */
+  border-radius: 4px 16px 16px 4px;
+  box-shadow: inset 16px 0 32px rgba(0, 0, 0, 0.05),
+    0 12px 32px rgba(0, 0, 0, 0.3);
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  color: #2c2825;
+  /* Dark ink color */
+}
+
+.book-binding {
+  width: 40px;
+  background: linear-gradient(to right, #2a2522, #4a423d 20%, #2a2522 80%, #1a1512);
+  border-radius: 4px 0 0 4px;
+  box-shadow: inset -2px 0 5px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 10;
+}
+
+.book-binding::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12px;
+  width: 2px;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 4px 0 0 rgba(0, 0, 0, 0.2), 8px 0 0 rgba(0, 0, 0, 0.1);
+}
+
+.book-page-container {
+  flex: 1;
+  position: relative;
+  perspective: 2500px;
+  display: flex;
+}
+
+.book-page {
+  flex: 1;
+  padding: 40px;
+  position: relative;
+  background-color: #fdfaf3;
+  background-image:
+    linear-gradient(#d4cbc3 1px, transparent 1px);
+  background-size: 100% 32px;
+  background-position: 0 64px;
+}
+
+/* FLIP PAGE STYLES */
+.flip-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  z-index: 20;
+}
+
+.flip-page-front,
+.flip-page-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background-color: #fdfaf3;
+  background-image: linear-gradient(#d4cbc3 1px, transparent 1px);
+  background-size: 100% 32px;
+  background-position: 0 64px;
+  padding: 40px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  /* very subtle internal shadow */
+}
+
+.flip-page-front {
+  border-radius: 4px 16px 16px 4px;
+}
+
+/* Left side red margin for front of page */
+.flip-page-front::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 60px;
+  width: 2px;
+  background: rgba(220, 50, 50, 0.3);
+}
+
+.flip-page-back {
+  transform: rotateY(180deg);
+  border-radius: 16px 4px 4px 16px;
+}
+
+/* Right side red margin for back of page */
+.flip-page-back::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 60px;
+  width: 2px;
+  background: rgba(220, 50, 50, 0.3);
+}
+
+.flip-page.next {
+  animation: turnPageLeft 0.8s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+
+.flip-page.prev {
+  animation: turnPageRight 0.8s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+
+@keyframes turnPageLeft {
+  0% {
+    transform: rotateY(0deg) skewY(0deg);
+  }
+
+  50% {
+    transform: rotateY(-90deg) skewY(-3deg);
+    box-shadow: 20px 0 50px rgba(0, 0, 0, 0.15);
+  }
+
+  100% {
+    transform: rotateY(-180deg) skewY(0deg);
+  }
+}
+
+@keyframes turnPageRight {
+  0% {
+    transform: rotateY(-180deg) skewY(0deg);
+  }
+
+  50% {
+    transform: rotateY(-90deg) skewY(3deg);
+    box-shadow: -20px 0 50px rgba(0, 0, 0, 0.15);
+  }
+
+  100% {
+    transform: rotateY(0deg) skewY(0deg);
+  }
+}
+
+/* Vertical red margin line simulating a notebook */
+.book-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 60px;
+  width: 2px;
+  background: rgba(220, 50, 50, 0.3);
+}
+
+.page-date-header {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #8c7f76;
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 24px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #8c7f76;
+}
+
+.ruled-lines-container {
+  padding-left: 32px;
+}
+
+.ruled-content {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  line-height: 32px;
+  /* Must exact-match the background linear-gradient 32px size */
+  color: #1a1e29;
+  /* Deep blue/black ink */
+  white-space: pre-wrap;
+  margin-top: 1px;
+  /* Align perfectly on the line */
+}
+
+/* Mobile Responsive Adjustments for Journal */
+@media (max-width: 768px) {
+  .journal-controls {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .journal-nav-btn {
+    width: 100%;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .journal-date-text {
+    font-size: 1rem;
+  }
+
+  .book-page {
+    padding: 24px 16px;
+  }
+
+  .book-page::before {
+    left: 20px;
+  }
+
+  .ruled-lines-container {
+    padding-left: 12px;
+  }
+
+  .journal-textarea {
+    height: 300px;
+  }
+}
