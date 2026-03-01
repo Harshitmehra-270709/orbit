@@ -4,6 +4,7 @@ import { supabase } from './lib/supabase';
 import Auth from './pages/Auth';
 import Dashboard from './pages/Dashboard';
 import Analytics from './pages/Analytics';
+import Journal from './pages/Journal';
 import Comparison from './pages/Comparison';
 import Settings from './pages/Settings';
 
@@ -41,6 +42,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Dashboard user={session.user} />} />
         <Route path="/analytics" element={<Analytics user={session.user} />} />
+        <Route path="/journal" element={<Journal user={session.user} />} />
         <Route path="/comparison" element={<Comparison user={session.user} />} />
         <Route path="/settings" element={<Settings user={session.user} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
