@@ -25,7 +25,10 @@ function formatDateShort(date) {
 }
 
 function formatDateISO(date) {
-    return date.toISOString().split('T')[0];
+    // Prevent `.toISOString()` UTC shift jumping back a day depending on local timezone
+    const offset = date.getTimezoneOffset();
+    const tailoredDate = new Date(date.getTime() - (offset * 60 * 1000));
+    return tailoredDate.toISOString().split('T')[0];
 }
 
 function isToday(date) {
