@@ -334,37 +334,60 @@ export default function Comparison({ user }) {
                                     <div className="stat-card-icon blue">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>
                                     </div>
-                                    <div className="stat-comparison-row">
-                                        <span className={`stat-comparison-value ${myRate >= pRate ? 'winning' : ''}`}>{myRate}%</span>
-                                        <span className="stat-comparison-divider">|</span>
-                                        <span className={`stat-comparison-value ${pRate >= myRate ? 'winning' : ''}`}>{pRate}%</span>
+                                    <div className="stat-comparison-stack">
+                                        <div className={`stat-comparison-item you ${myRate >= pRate ? 'winner' : ''}`}>
+                                            <span className="stat-comparison-name">You</span>
+                                            <span className="stat-comparison-value">{myRate}%</span>
+                                        </div>
+                                        <div className={`stat-comparison-item partner ${pRate >= myRate ? 'winner' : ''}`}>
+                                            <span className="stat-comparison-name">{partnerInfo?.name}</span>
+                                            <span className="stat-comparison-value">{pRate}%</span>
+                                        </div>
                                     </div>
                                     <div className="stat-card-label">Completion Rate</div>
                                 </div>
+
                                 <div className="stat-card comparison">
                                     <div className="stat-card-icon orange">🔥</div>
-                                    <div className="stat-comparison-row">
-                                        <span className={`stat-comparison-value ${myStreak >= pStreak ? 'winning' : ''}`}>{myStreak}</span>
-                                        <span className="stat-comparison-divider">|</span>
-                                        <span className={`stat-comparison-value ${pStreak >= myStreak ? 'winning' : ''}`}>{pStreak}</span>
+                                    <div className="stat-comparison-stack">
+                                        <div className={`stat-comparison-item you ${myStreak >= pStreak && myStreak > 0 ? 'winner' : ''}`}>
+                                            <span className="stat-comparison-name">You</span>
+                                            <span className="stat-comparison-value">{myStreak}</span>
+                                        </div>
+                                        <div className={`stat-comparison-item partner ${pStreak >= myStreak && pStreak > 0 ? 'winner' : ''}`}>
+                                            <span className="stat-comparison-name">{partnerInfo?.name}</span>
+                                            <span className="stat-comparison-value">{pStreak}</span>
+                                        </div>
                                     </div>
                                     <div className="stat-card-label">Current Streak</div>
                                 </div>
+
                                 <div className="stat-card comparison">
                                     <div className="stat-card-icon purple">🏆</div>
-                                    <div className="stat-comparison-row">
-                                        <span className={`stat-comparison-value ${myBest >= pBest ? 'winning' : ''}`}>{myBest}</span>
-                                        <span className="stat-comparison-divider">|</span>
-                                        <span className={`stat-comparison-value ${pBest >= myBest ? 'winning' : ''}`}>{pBest}</span>
+                                    <div className="stat-comparison-stack">
+                                        <div className={`stat-comparison-item you ${myBest >= pBest && myBest > 0 ? 'winner' : ''}`}>
+                                            <span className="stat-comparison-name">You</span>
+                                            <span className="stat-comparison-value">{myBest}</span>
+                                        </div>
+                                        <div className={`stat-comparison-item partner ${pBest >= myBest && pBest > 0 ? 'winner' : ''}`}>
+                                            <span className="stat-comparison-name">{partnerInfo?.name}</span>
+                                            <span className="stat-comparison-value">{pBest}</span>
+                                        </div>
                                     </div>
                                     <div className="stat-card-label">Best Streak</div>
                                 </div>
+
                                 <div className="stat-card comparison">
                                     <div className="stat-card-icon green">✅</div>
-                                    <div className="stat-comparison-row">
-                                        <span className="stat-comparison-value">{myToday}/{habits.length}</span>
-                                        <span className="stat-comparison-divider">|</span>
-                                        <span className="stat-comparison-value">{pToday}/{partnerHabits.length}</span>
+                                    <div className="stat-comparison-stack">
+                                        <div className={`stat-comparison-item you ${myToday >= pToday ? 'winner' : ''}`}>
+                                            <span className="stat-comparison-name">You</span>
+                                            <span className="stat-comparison-value">{myToday}/{habits.length}</span>
+                                        </div>
+                                        <div className={`stat-comparison-item partner ${pToday >= myToday ? 'winner' : ''}`}>
+                                            <span className="stat-comparison-name">{partnerInfo?.name}</span>
+                                            <span className="stat-comparison-value">{pToday}/{partnerHabits.length}</span>
+                                        </div>
                                     </div>
                                     <div className="stat-card-label">Done Today</div>
                                 </div>

@@ -2168,7 +2168,7 @@ input:disabled {
   color: white;
 }
 
-/* Analytics Comparison */
+/* Analytics Comparison - Redesigned Stack format */
 .comparison-stats {
   margin-bottom: 24px;
 }
@@ -2176,58 +2176,118 @@ input:disabled {
 .comparison-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-  padding: 0 4px;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  background: var(--card-bg);
+  padding: 16px 32px;
+  border-radius: 100px;
+  border: 1px solid var(--border-color);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .comparison-label {
-  font-size: 14px;
-  font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 20px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 6px 16px;
+  border-radius: 100px;
 }
 
 .comparison-label.you {
   background: rgba(79, 140, 255, 0.1);
-  color: var(--accent-blue);
+  color: #4f8cff;
 }
 
 .comparison-label.partner {
   background: rgba(168, 85, 247, 0.1);
-  color: var(--accent-purple);
+  color: #a855f7;
 }
 
 .comparison-vs {
-  font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-muted);
+  font-size: 0.9rem;
   text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-.stat-comparison-row {
+.stat-card.comparison {
+  padding: 24px;
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 4px;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card.comparison .stat-card-icon {
+  margin-bottom: 20px;
+}
+
+.stat-comparison-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.stat-comparison-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: all 0.2s ease;
+}
+
+.stat-comparison-item.winner {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.stat-comparison-item.winner::after {
+  content: '👑';
+  font-size: 14px;
+  margin-left: 8px;
+}
+
+.stat-comparison-name {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-comparison-item.you .stat-comparison-name {
+  color: #4f8cff;
+}
+
+.stat-comparison-item.partner .stat-comparison-name {
+  color: #a855f7;
 }
 
 .stat-comparison-value {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  color: var(--text-secondary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+  color: var(--text-color);
 }
 
-.stat-comparison-value.winning {
-  color: var(--text-primary);
-  font-size: 28px;
-}
-
-.stat-comparison-divider {
-  color: var(--border);
-  font-size: 18px;
-  font-weight: 300;
+.stat-card.comparison .stat-card-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
 }
 
 .partner-select {
